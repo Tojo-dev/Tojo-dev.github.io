@@ -7,6 +7,16 @@ import { getAccount, getPin } from './store.js';
 import { quickAllowed } from './service.js';
 import { showGate, releaseGate, setOnSuccess, initScreens } from './screens.js';
 import { isLoggedIn, openSession, closeSession } from './session.js';
+import { KEYS } from '../config.js';
+import { ls } from '../core/storage.js';
+
+/* Réinitialisation de l'accès, UNE SEULE FOIS par téléphone. Les fiches ne sont pas touchées. */
+const RESET_FLAG = 'carnet-atelier-reset-2026-12';
+function resetAccessOnce(){
+  if (ls.get(RESET_FLAG) === '1') return;
+  [KEYS.account, KEYS.pin, KEYS.fails, KEYS.session].forEach(k => ls.del(k));
+  ls.set(RESET_FLAG, '1');
+}
 
 /** Quel écran afficher ? PIN rapide s'il existe, sinon identifiant + mot de passe. */
 function chooseView(){
@@ -23,6 +33,7 @@ export function unlockApp(){
 
 /** Au démarrage de la page (y compris après une actualisation ou une réouverture). */
 export function startGate(){
+  resetAccessOnce();
   if (!getAccount()){ showGate(getPin() ? 'pin' : 'setup'); return; }
   if (!isLoggedIn()) showGate(chooseView());
 }
