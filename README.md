@@ -22,7 +22,7 @@ js/
   core/                 Outils sans dépendance : dom, format, storage, events (bus d'événements)
   domain/               Règles métier : fiches, clients, téléphone, messages
   ui/                   Éléments d'interface partagés : toast, panneaux empilés
-  features/             Écrans : list, form, detail, clients-ui, receipt, call, backup, github-backup, atelier, settings
+  features/             Écrans : list, form, detail, clients-ui, relances, receipt, call, backup, github-backup, atelier, settings
   auth/                 Authentification locale : crypto, store, service, session (connecté ou non), screens, gate (connexion, déconnexion), settings-ui
 ```
 
