@@ -21,6 +21,7 @@
   <div class="top-row">
     <h1>Carnet d'atelier</h1>
     <div class="top-actions">
+      <button class="chipbtn" id="btnRelances">Relances</button>
       <button class="chipbtn" id="btnClients">Clients</button>
       <button class="icon" id="btnMenu" aria-label="Réglages et sauvegarde">⋯</button>
       <button class="icon" id="btnLogout" data-logout aria-label="Se déconnecter" title="Se déconnecter">
@@ -189,6 +190,15 @@
     <input id="qClients" class="in search-gap" type="search" placeholder="Chercher un client" aria-label="Chercher un client">
     <div id="clientsList"></div>
   </div>
+</div>
+
+<!-- Relances -->
+<div class="sheet" id="sheetRelances" hidden>
+  <div class="sheet-bar">
+    <button class="icon" data-back aria-label="Retour">←</button>
+    <h2>À relancer</h2>
+  </div>
+  <div class="sheet-body" id="relancesBody"></div>
 </div>
 
 <!-- Fiche client -->
