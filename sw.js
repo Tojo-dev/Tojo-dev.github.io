@@ -2,7 +2,7 @@
    Stratégie : réseau d'abord (toujours la dernière version quand il y a du réseau, avec un délai de 4 s),
    puis le cache si le réseau est absent ou trop lent.
    >>> Change VERSION à chaque mise à jour du code, pour renouveler le cache. <<< */
-const VERSION = 'v15';
+const VERSION = 'v16';
 const CACHE = 'carnet-atelier-' + VERSION;
 const TIMEOUT_MS = 4000;
 const FILES = [
@@ -31,6 +31,7 @@ const FILES = [
   './js/domain/fiches.js',
   './js/domain/messages.js',
   './js/domain/phone.js',
+  './js/domain/relances.js',
   './js/features/atelier.js',
   './js/features/backup.js',
   './js/features/call.js',
@@ -40,6 +41,7 @@ const FILES = [
   './js/features/github-backup.js',
   './js/features/list.js',
   './js/features/receipt.js',
+  './js/features/relances.js',
   './js/features/settings.js',
   './js/main.js',
   './js/pwa.js',
