@@ -7,6 +7,7 @@ import { initList, renderList } from './features/list.js';
 import { initForm } from './features/form.js';
 import { initDetail } from './features/detail.js';
 import { initClientsUi } from './features/clients-ui.js';
+import { initRelances, renderRelances } from './features/relances.js';
 import { initReceipt } from './features/receipt.js';
 import { initBackup, snapshotMonth } from './features/backup.js';
 import { initGithub, autoPush } from './features/github-backup.js';
@@ -26,6 +27,7 @@ function boot(){
   initForm();
   initDetail();
   initClientsUi();
+  initRelances();
   initReceipt();
   initBackup();
   initGithub();
@@ -36,7 +38,7 @@ function boot(){
 
   startGate();            // affiche la page d'accès si nécessaire, avant tout le reste
   snapshotMonth();
-  if (isLoggedIn()) renderList();     // rien n'est dessiné tant que personne n'est connecté
+  if (isLoggedIn()){ renderList(); renderRelances(); }   // rien n'est dessiné tant que personne n'est connecté
   autoPush();
 
   document.body.classList.remove('booting');
