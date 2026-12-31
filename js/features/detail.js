@@ -3,7 +3,7 @@
 import { $, esc } from '../core/dom.js';
 import { on } from '../core/events.js';
 import { TYPES, STATUTS } from '../config.js';
-import { ar, gr, fdate, padNum } from '../core/format.js';
+import { ar, gr, fdate, padNum, isoDate } from '../core/format.js';
 import { findFiche, updateFiche, removeFiche, reste, atelierG } from '../domain/fiches.js';
 import { clientKey } from '../domain/clients.js';
 import { waNumber } from '../domain/phone.js';
@@ -71,7 +71,7 @@ function onAction(e){
     updateFiche(f.id, { avance: Math.min(f.total, f.avance + m) });
     toast('Versement ajouté');
   } else if (['pret', 'livre', 'encours'].includes(act)){
-    updateFiche(f.id, { statut: act });
+    updateFiche(f.id, act === 'pret' ? { statut: act, pretLe: isoDate() } : { statut: act });
     toast('Statut : ' + STATUTS[act]);
   } else if (act === 'receipt'){
     openReceipt(f.id);
